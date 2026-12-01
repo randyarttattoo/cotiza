@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cotizá con RandyArt</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rye&family=Archivo:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion, a tattoo studio's own intake card, dark and sharp
+   IDEA the printed consent/intake card on the studio counter, set in blackletter like the IG highlights (now Rye, old school)
+   PICTURE the form itself as one black card with a hand-drawn flash border; size chips drawn to scale
+   COLOUR ink black ground, bone white text, blood red accent from the dragon sleeve, WhatsApp green only on the send button
+   TYPE UnifrakturMaguntia display + Archivo text
+   LAYOUT one calm column (max 640px) centred; on phone the same column with 16px gutters */
+:root{color-scheme:dark;--bg:#0b0b0b;--card:rgba(14,13,13,.5);--line:#2c2a29;--ink:#f3eee8;--mute:#a9a29b;--red:#d4232f;--wa:#25d366}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--bg)}
+body{margin:0;background:transparent;color:var(--ink)}
+body{font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip;position:relative}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradient(rgba(0,0,0,.1),rgba(0,0,0,.25)),#0b0b0b url(fondo.jpg) center/cover no-repeat}
+.wrap{max-width:660px;margin:0 auto;padding:28px max(16px,4vw) 64px}
+header{text-align:center;padding:12px 0 22px;position:relative}
+.orn{width:100%;height:46px;display:block}
+h1{text-shadow:0 2px 10px rgba(0,0,0,.8);font:400 clamp(34px,8.5vw,54px)/1.1 Rye,serif;margin:6px 0 4px;letter-spacing:0}
+.by{color:#d8d1ca;text-shadow:0 1px 6px rgba(0,0,0,.9);margin:0;font-size:15px}
+.by b{color:var(--ink)}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:22px 0 6px;padding:0;list-style:none}
+.steps li{border:1px solid var(--line);border-radius:12px;padding:10px 8px;text-align:center;font-size:13px;color:#cfc8c0;background:var(--card)}
+.steps li b{display:block;font:400 26px/1 Rye,serif;color:var(--ink);margin-bottom:4px}
+form{background:var(--card);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);border:1px solid var(--line);border-radius:18px;padding:clamp(18px,4vw,30px);margin-top:16px}
+fieldset{border:0;margin:0 0 26px;padding:0}
+legend,.lab{font-weight:700;font-size:17px;margin-bottom:10px;padding:0;display:block}
+.req{color:var(--red)}
+.hint{color:var(--mute);font-size:14px;margin:-6px 0 10px}
+input[type=text],textarea{width:100%;font:16px Archivo,sans-serif;color:var(--ink);background:rgba(10,10,10,.7);border:1px solid #3a3735;border-radius:12px;padding:13px 14px;outline:none;transition:border-color .2s}
+textarea{min-height:120px;resize:vertical}
+input:focus,textarea:focus{border-color:var(--red)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips label{position:relative}
+.chips input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.chips span{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:10px 16px;border:1px solid var(--line);border-radius:999px;background:rgba(10,10,10,.65);color:var(--ink);font-size:15px;cursor:pointer;transition:background .15s,border-color .15s}
+.chips input:checked+span{background:var(--red);border-color:var(--red);color:#fff}
+.chips input:focus-visible+span{outline:2px solid var(--ink);outline-offset:2px}
+.sizes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.sizes label{position:relative}
+.sizes input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.sizes span{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:8px;height:116px;padding:10px 4px;border:1px solid var(--line);border-radius:14px;background:rgba(10,10,10,.65);font-size:13px;text-align:center;cursor:pointer;line-height:1.2}
+.sizes i{display:block;border:2px solid var(--mute);border-radius:4px}
+.sizes input:checked+span{border-color:var(--red);background:#2a0c0e}
+.sizes input:checked+span i{border-color:var(--red);background:var(--red)}
+.sizes input:focus-visible+span{outline:2px solid var(--ink);outline-offset:2px}
+.sizes small{color:var(--mute);font-size:13px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+.agree{display:flex;gap:12px;align-items:flex-start;padding:14px;border:1px solid var(--line);border-radius:12px;background:rgba(10,10,10,.65);font-size:15px;cursor:pointer}
+.agree input{width:22px;height:22px;accent-color:var(--red);flex:none;margin-top:1px}
+.up{display:flex;align-items:center;justify-content:center;gap:10px;min-height:64px;border:1.5px dashed #5a5551;border-radius:14px;background:rgba(10,10,10,.65);cursor:pointer;font-weight:600;color:var(--ink)}
+.up:hover{border-color:var(--ink)}
+#fotos{position:absolute;width:1px;height:1px;opacity:0}
+.thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:8px;margin-top:10px}
+.thumbs div{position:relative;aspect-ratio:1;border-radius:10px;overflow:hidden;border:1px solid var(--line)}
+.thumbs img{width:100%;height:100%;object-fit:cover;display:block}
+.thumbs button{position:absolute;top:4px;right:4px;width:28px;height:28px;min-height:28px;border-radius:50%;background:rgba(0,0,0,.75);color:#fff;font-size:16px;font-weight:700;padding:0}
+#wa.alt{background:transparent;color:var(--ink);border:1px solid var(--line);min-height:48px;font-weight:600;margin-top:10px}
+.err{color:#ff6b73;font-size:14px;margin:8px 0 0;min-height:0}
+.bad{border-color:#ff6b73!important}
+button,.wa{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:56px;border:0;border-radius:14px;font:800 17px Archivo,sans-serif;cursor:pointer;text-decoration:none}
+.go{background:var(--red);color:#fff;margin-top:6px}
+.go:hover{filter:brightness(1.1)}
+.ghost{background:transparent;color:var(--ink);border:1px solid var(--line);font-weight:600;min-height:48px;margin-top:10px}
+.wa{background:var(--wa);color:#08260f}
+.wa svg{width:24px;height:24px}
+#done{display:none;background:var(--card);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);border:1px solid var(--line);border-radius:18px;padding:clamp(18px,4vw,30px);margin-top:16px}
+#done h2{font:400 32px/1.1 Rye,serif;margin:0 0 6px}
+#done p{color:var(--mute);margin:0 0 16px}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#0d0c0c;border:1px solid var(--line);border-radius:12px;padding:14px;font:14px/1.5 Archivo,sans-serif;color:var(--ink);max-height:280px;overflow:auto;margin:0 0 16px}
+.note{font-size:14px;color:var(--mute);text-align:center;margin-top:12px}
+.gal{margin:8px calc(-1*max(16px,4vw)) 0}
+.track{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 max(16px,4vw) 4px;scrollbar-width:none}
+.track::-webkit-scrollbar{display:none}
+.track figure{flex:0 0 min(62%,300px);margin:0;scroll-snap-align:center;position:relative;border-radius:16px;overflow:hidden;border:1px solid var(--line);aspect-ratio:3/4;background:#000}
+.track img{width:100%;height:100%;object-fit:cover;display:block}
+.track figcaption{position:absolute;left:0;right:0;bottom:0;padding:28px 12px 10px;font-size:14px;font-weight:700;background:linear-gradient(transparent,rgba(0,0,0,.85))}
+.nav{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:10px;color:var(--mute);font-size:13px}
+.nav button{width:44px;height:44px;min-height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:24px;line-height:1;padding:0;display:inline-flex}
+footer{text-align:center;color:var(--mute);font-size:14px;margin-top:28px}
+footer b{color:var(--ink)}
+@media(max-width:600px){.two{grid-template-columns:minmax(0,1fr)}.sizes{grid-template-columns:repeat(2,minmax(0,1fr))}.steps li{font-size:12px;padding:8px 4px}}
+@media(prefers-reduced-motion:no-preference){form,#done{animation:up .5s ease both}@keyframes up{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<svg class="orn" viewBox="0 0 400 46" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+<g fill="#e8e2db"><circle cx="60" cy="23" r="1.0"/><circle cx="74" cy="23" r="1.3"/><circle cx="88" cy="23" r="1.6"/><circle cx="102" cy="23" r="1.9"/><circle cx="116" cy="23" r="2.2"/><circle cx="130" cy="23" r="2.5"/><circle cx="144" cy="23" r="2.8"/><circle cx="158" cy="23" r="3.1"/><circle cx="172" cy="23" r="3.4"/><circle cx="186" cy="23" r="3.7"/><circle cx="200" cy="23" r="4.0"/><circle cx="214" cy="23" r="3.7"/><circle cx="228" cy="23" r="3.4"/><circle cx="242" cy="23" r="3.1"/><circle cx="256" cy="23" r="2.8"/><circle cx="270" cy="23" r="2.5"/><circle cx="284" cy="23" r="2.2"/><circle cx="298" cy="23" r="1.9"/><circle cx="312" cy="23" r="1.6"/><circle cx="326" cy="23" r="1.3"/><circle cx="340" cy="23" r="1.0"/></g>
+</svg>
+<h1>Cotizá tu tattoo</h1>
+<p class="by"><b>Randy · RandyArt Tattoo</b> · Tattoo privado en San Isidro, Heredia</p>
+<ol class="steps">
+<li><b>1</b>Llenás esto (5 min)</li>
+<li><b>2</b>Te paso precio y fechas</li>
+<li><b>3</b>Apartás con ₡10 000</li>
+</ol>
+</header>
+
+<section class="gal" aria-label="Trabajos de Randy">
+<div class="track" id="track">
+<figure><img src="dragon.jpg" alt="Manga de dragón japonés a color"><figcaption>Dragón japonés a color</figcaption></figure>
+<figure><img src="hannya.jpg" alt="Antebrazo con hannya y peonía en negro"><figcaption>Hannya y peonía</figcaption></figure>
+<figure><img src="crisantemo.jpg" alt="Crisantemo japonés en negro y gris"><figcaption>Crisantemo</figcaption></figure>
+<figure><img src="sirena.jpg" alt="Sirena realista en negro y gris"><figcaption>Sirena realista</figcaption></figure>
+<figure><img src="mandala.jpg" alt="Peonía con mandala en antebrazo"><figcaption>Peonía y mandala</figcaption></figure>
+<figure><img src="fineline.jpg" alt="Hojas y lirio fineline"><figcaption>Fineline botánico</figcaption></figure>
+</div>
+<div class="nav"><button type="button" id="prev" aria-label="Anterior">‹</button><span>Deslizá para ver más</span><button type="button" id="next" aria-label="Siguiente">›</button></div>
+</section>
+
+<form id="f" novalidate>
+<fieldset>
+<div class="two">
+<div><label class="lab" for="nombre">Tu nombre <span class="req">*</span></label><input type="text" id="nombre" autocomplete="name" placeholder="Nombre y apellido"></div>
+<div><label class="lab" for="ig">Tu Instagram</label><input type="text" id="ig" placeholder="@usuario"></div>
+</div>
+</fieldset>
+
+<fieldset>
+<legend>¿Sos mayor de 18? <span class="req">*</span></legend>
+<div class="chips" data-name="edad" data-req="1"></div>
+</fieldset>
+
+<fieldset>
+<legend>¿Ya te has tatuado?</legend>
+<div class="chips" data-name="exp"></div>
+</fieldset>
+
+<fieldset>
+<label class="lab" for="idea">Contame tu idea <span class="req">*</span></label>
+<p class="hint">Entre más detalle, más exacta la cotización: qué querés, estilo, si tiene significado.</p>
+<textarea id="idea" placeholder="Ej: una peonía con una máscara hannya, estilo japonés en negro y gris, que cubra el antebrazo"></textarea>
+</fieldset>
+
+<fieldset>
+<span class="lab">Fotos de referencia</span>
+<p class="hint">Hasta 6 fotos: ideas que te gusten, tatuajes míos y una foto de la zona donde lo querés.</p>
+<label class="up" for="fotos"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><circle cx="9" cy="11" r="2"/><path d="m21 16-5-5-8 8"/></svg><span id="uptxt">Tocá para subir fotos</span></label>
+<input type="file" id="fotos" accept="image/*" multiple>
+<div class="thumbs" id="thumbs"></div>
+</fieldset>
+
+<fieldset>
+<legend>Zona del cuerpo <span class="req">*</span></legend>
+<div class="chips" data-name="zona" data-req="1"></div>
+</fieldset>
+
+<fieldset>
+<legend>Tamaño aproximado <span class="req">*</span></legend>
+<div class="sizes" id="sizes"></div>
+</fieldset>
+
+<fieldset>
+<legend>¿Negro y gris o a color? <span class="req">*</span></legend>
+<div class="chips" data-name="color" data-req="1"></div>
+</fieldset>
+
+<fieldset>
+<legend>¿Tiene que cubrir o pegar con otro tattoo?</legend>
+<div class="chips" data-name="cover"></div>
+</fieldset>
+
+<fieldset>
+<legend>¿Para cuándo lo querés?</legend>
+<div class="chips" data-name="cuando"></div>
+</fieldset>
+
+<fieldset>
+<legend>Días que te sirven</legend>
+<div class="chips" data-name="dias" data-multi="1"></div>
+</fieldset>
+
+<fieldset>
+<label class="lab" for="presu">Presupuesto aproximado</label>
+<p class="hint">Opcional. Me ayuda a recomendarte tamaño y nivel de detalle.</p>
+<input type="text" id="presu" placeholder="Ej: ₡60 000">
+</fieldset>
+
+<fieldset>
+<legend>¿Cómo me encontraste?</legend>
+<div class="chips" data-name="origen"></div>
+</fieldset>
+
+<fieldset>
+<label class="agree"><input type="checkbox" id="ok"><span>Entiendo que para apartar la cita se paga un depósito de <b>₡10 000</b> por SINPE que se descuenta del total, y que si no llego o cancelo con menos de 48 h, se pierde.</span></label>
+</fieldset>
+
+<p class="err" id="err" role="alert"></p>
+<button type="submit" class="go">Enviar solicitud</button>
+
+</form>
+
+<section id="done" aria-live="polite">
+<h2>¡Casi listo!</h2>
+<p id="donetxt">Tocá el botón verde y escogé WhatsApp → mi chat. Te llegan las fotos y la solicitud juntas.</p>
+<pre id="resumen"></pre>
+<button type="button" class="wa" id="share"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Z"/></svg>Enviar con fotos por WhatsApp</button>
+<p class="note" id="sharenote" style="display:none"></p>
+<a class="wa" id="wa" href="#" target="_blank" rel="noopener">
+<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2c0 1.3.9 2.5 1 2.7.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg>
+Enviar por WhatsApp</a>
+<button type="button" class="ghost" id="copy">Copiar mensaje</button>
+<button type="button" class="ghost" id="back">Editar respuestas</button>
+</section>
+
+<footer>Venís por uno. Salís pensando en el siguiente.<br><b>@randyart_tattoo</b></footer>
+</div>
+
+<script>
+{
+const PHONE = "50661479745"; // Número de WhatsApp con código de país, sin espacios ni +. Ej: 50688887777
+const FALLBACK = "https://wa.me/message/7A2YEMNPP4QHP1";
+
+const opts = {
+  edad: ["Sí", "No"],
+  exp: ["Es mi primero", "Ya tengo tatuajes", "Ya me tatué con vos"],
+  zona: ["Brazo", "Antebrazo", "Mano", "Pierna", "Pantorrilla", "Espalda", "Pecho", "Costilla", "Cuello", "Otra"],
+  color: ["Negro y gris", "Color", "Que me recomiendes"],
+  cover: ["No", "Sí, es un cover", "Sí, se une a otro"],
+  cuando: ["Lo antes posible", "Este mes", "El próximo mes", "Sin prisa"],
+  dias: ["Entre semana", "Sábado", "Domingo"],
+  origen: ["Instagram", "TikTok", "Me recomendaron", "Otro"]
+};
+const sizes = [
+  ["Pequeño", "hasta 10 cm", 14],
+  ["Mediano", "10–15 cm", 24],
+  ["Grande", "16–25 cm", 36],
+  ["Manga o pieza grande", "más de 25 cm", 50]
+];
+
+document.querySelectorAll(".chips").forEach(box => {
+  const n = box.dataset.name, multi = box.dataset.multi;
+  box.innerHTML = opts[n].map((o, i) =>
+    `<label><input type="${multi ? "checkbox" : "radio"}" name="${n}" id="${n}-${i}" value="${o}"><span>${o}</span></label>`
+  ).join("");
+});
+document.getElementById("sizes").innerHTML = sizes.map((s, i) =>
+  `<label><input type="radio" name="tam" id="tam-${i}" value="${s[0]} (${s[1]})"><span><i style="width:${s[2]}px;height:${s[2]}px"></i>${s[0]}<small>${s[1]}</small></span></label>`
+).join("");
+
+const $ = id => document.getElementById(id);
+const pick = n => [...document.querySelectorAll(`input[name="${n}"]:checked`)].map(x => x.value).join(", ");
+const form = $("f"), done = $("done"), err = $("err");
+let files = [];
+const urls = new Map();
+const drawThumbs = () => {
+  $("thumbs").innerHTML = files.map((f, i) => `<div><img src="${urls.get(f)}" alt="Referencia ${i + 1}"><button type="button" data-i="${i}" aria-label="Quitar foto">×</button></div>`).join("");
+  $("uptxt").textContent = files.length ? `${files.length} foto${files.length > 1 ? "s" : ""} · tocá para agregar más` : "Tocá para subir fotos";
+};
+$("fotos").addEventListener("change", e => {
+  for (const f of e.target.files) {
+    if (!f.type.startsWith("image/") || files.length >= 6) continue;
+    files.push(f); urls.set(f, URL.createObjectURL(f));
+  }
+  e.target.value = "";
+  drawThumbs();
+});
+$("thumbs").addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return;
+  const f = files.splice(+b.dataset.i, 1)[0]; URL.revokeObjectURL(urls.get(f)); urls.delete(f);
+  drawThumbs();
+});
+let msg = "";
+
+form.addEventListener("submit", e => {
+  e.preventDefault();
+  document.querySelectorAll(".bad").forEach(x => x.classList.remove("bad"));
+  const miss = [];
+  const need = (ok, label, el) => { if (!ok) { miss.push(label); if (el) el.classList.add("bad"); } };
+  need($("nombre").value.trim(), "nombre", $("nombre"));
+  need(pick("edad"), "si sos mayor de 18");
+  need($("idea").value.trim(), "tu idea", $("idea"));
+  need(pick("zona"), "zona del cuerpo");
+  need(pick("tam"), "tamaño");
+  need(pick("color"), "negro o color");
+  need($("ok").checked, "aceptar lo del depósito");
+  if (miss.length) { err.textContent = "Falta: " + miss.join(", ") + "."; return; }
+  if (pick("edad") === "No") { err.textContent = "Por ley solo tatúo a mayores de 18 años. ¡Te espero cuando cumplás!"; return; }
+  err.textContent = "";
+
+  const v = id => $(id).value.trim();
+  const b = (k, val) => val ? `• ${k}: ${val}` : null;
+  const ig = v("ig") ? (v("ig").startsWith("@") ? v("ig") : "@" + v("ig")) : "";
+  const n = files.length;
+  msg = [
+    "🖋️ *NUEVA COTIZACIÓN*",
+    "━━━━━━━━━━━━",
+    `👤 *${v("nombre")}*` + (ig ? `  ·  ${ig}` : ""),
+    b("Mayor de edad", pick("edad")),
+    b("Experiencia", pick("exp")),
+    "",
+    "💡 *LA IDEA*",
+    v("idea"),
+    "",
+    "📐 *DETALLES*",
+    b("Zona", pick("zona")),
+    b("Tamaño", pick("tam")),
+    b("Estilo", pick("color")),
+    b("Cover / se une a otro", pick("cover")),
+    "",
+    "📅 *DISPONIBILIDAD*",
+    b("Para cuándo", pick("cuando") || "No indicó"),
+    b("Días", pick("dias") || "Cualquiera"),
+    "",
+    v("presu") ? `💰 *Presupuesto:* ${v("presu")}` : null,
+    pick("origen") ? `📍 *Me encontró por:* ${pick("origen")}` : null,
+    `📸 *Referencias:* ${n ? n + " foto" + (n > 1 ? "s adjuntas" : " adjunta") : "las mando por aquí"}`,
+    "━━━━━━━━━━━━",
+    "✅ Acepta depósito de ₡10 000 por SINPE"
+  ].filter(l => l !== null).join("\n").replace(/\n{3,}/g, "\n\n");
+
+  $("resumen").textContent = msg;
+  $("wa").href = PHONE ? `https://wa.me/${PHONE}?text=${encodeURIComponent(msg)}` : FALLBACK;
+  const can = n && navigator.canShare && navigator.canShare({ files });
+  $("share").style.display = can ? "flex" : "none";
+  $("wa").classList.toggle("alt", !!can);
+  $("wa").lastChild.textContent = can ? " Enviar solo el texto" : " Enviar por WhatsApp";
+  $("donetxt").textContent = can
+    ? "Tocá el botón verde y escogé WhatsApp → mi chat. Te llegan las fotos y la solicitud juntas."
+    : n ? "Tocá el botón verde para mandarme la solicitud. Después adjuntá tus fotos en el mismo chat (tu celular no deja mandarlas juntas desde aquí)."
+        : "Tocá el botón verde: se abre WhatsApp con tu solicitud ya escrita, solo le das enviar.";
+  $("sharenote").style.display = "none";
+  form.style.display = "none";
+  done.style.display = "block";
+  done.scrollIntoView({ behavior: "smooth", block: "start" });
+});
+
+$("share").addEventListener("click", async () => {
+  try { await navigator.share({ files, text: msg }); }
+  catch (e) {
+    if (e.name === "AbortError") return;
+    $("sharenote").textContent = "No se pudieron adjuntar las fotos desde aquí. Usá el botón de abajo y mandá las fotos en el chat.";
+    $("sharenote").style.display = "block";
+    $("share").style.display = "none";
+    $("wa").classList.remove("alt");
+  }
+});
+
+const track = $("track");
+const slide = d => { const f = track.querySelector("figure"); track.scrollBy({ left: d * (f.offsetWidth + 12), behavior: "smooth" }); };
+$("prev").addEventListener("click", () => slide(-1));
+$("next").addEventListener("click", () => slide(1));
+track.tabIndex = 0;
+track.addEventListener("keydown", e => { if (e.key === "ArrowRight") slide(1); if (e.key === "ArrowLeft") slide(-1); });
+
+$("copy").addEventListener("click", async () => {
+  try { await navigator.clipboard.writeText($("resumen").textContent); $("copy").textContent = "¡Copiado!"; }
+  catch (e) { $("copy").textContent = "Mantené presionado el texto para copiarlo"; }
+  setTimeout(() => $("copy").textContent = "Copiar mensaje", 2500);
+});
+$("back").addEventListener("click", () => {
+  done.style.display = "none";
+  form.style.display = "block";
+  form.scrollIntoView({ behavior: "smooth", block: "start" });
+});
+}
+</script>
+</body>
+</html>
